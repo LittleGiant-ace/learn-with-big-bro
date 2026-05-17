@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn with Big Bro 🚀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<canvas id="particleCanvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="logo-icon">🧠</span>
+    <span class="logo-text">Big<span class="accent">Bro</span></span>
+  </div>
+  <div class="nav-links">
+    <a href="#topics" class="nav-link">Learn</a>
+    <a href="#howItWorks" class="nav-link">Explore</a>
+    <a href="#achievements" class="nav-link">Badges</a>
+  </div>
+  <div class="nav-xp">
+    <div class="xp-badge">
+      <span class="xp-icon">⚡</span>
+      <span class="xp-count" id="navXP">0 XP</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      AI Learning Platform — Version 2.0
+    </div>
+    <h1 class="hero-title">
+      Learn with
+      <span class="title-glow">Big Bro</span>
+    </h1>
+    <p class="hero-subtitle">Your futuristic AI companion that makes tech <em>ridiculously</em> fun 🚀</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToTopics()">
+        <span>Start Learning</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-ghost" onclick="openChat()">
+        <span>Chat with Big Bro</span>
+        <span class="btn-pulse"></span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Topics</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">AI</span><span class="stat-label">Powered</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">1,247</span><span class="stat-label">Learners</span></div>
+    </div>
+  </div>
+
+  <!-- MASCOT -->
+  <div class="mascot-container">
+    <div class="mascot-ring ring-3"></div>
+    <div class="mascot-ring ring-2"></div>
+    <div class="mascot-ring ring-1"></div>
+    <div class="mascot-core">
+      <div class="mascot-face">
+        <div class="mascot-eyes">
+          <div class="eye eye-left"><div class="pupil"></div></div>
+          <div class="eye eye-right"><div class="pupil"></div></div>
+        </div>
+        <div class="mascot-smile"></div>
+      </div>
+      <div class="mascot-aura"></div>
+    </div>
+    <div class="mascot-particles">
+      <div class="m-particle mp-1">E = mc²</div>
+      <div class="m-particle mp-2">F = ma</div>
+      <div class="m-particle mp-3">a²+b²=c²</div>
+      <div class="m-particle mp-4">∞</div>
+      <div class="m-particle mp-5">sin(x)</div>
+    </div>
+  </div>
+</section>
+
+<!-- XP + STREAK BAR -->
+<div class="progress-bar-section">
+  <div class="progress-inner">
+    <div class="streak-display">
+      <span class="streak-fire">🔥</span>
+      <span id="streakCount">0</span> day streak
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-label">Level <span id="userLevel">1</span> Explorer</div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpFill" style="width:0%"></div>
+      </div>
+      <div class="xp-label"><span id="currentXP">0</span> / <span id="maxXP">100</span> XP</div>
+    </div>
+    <div class="total-xp-badge">⚡ <span id="totalXPDisplay">0</span> XP Total</div>
+  </div>
+</div>
+
+<!-- TOPICS SECTION -->
+<section id="topics" class="topics-section">
+  <div class="section-header">
+    <div class="section-tag">CORE MODULES</div>
+    <h2 class="section-title">What will you learn today?</h2>
+    <p class="section-desc">Tap any card to expand and discover. Click "How It Works" to see inside the magic! ✨</p>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- AI Card -->
+    <div class="topic-card" id="card-ai" data-topic="ai" data-xp="15">
+      <div class="card-glow"></div>
+      <div class="card-header">
+        <div class="card-icon">🧠</div>
+        <div class="card-meta">
+          <div class="card-tag">Beginner</div>
+          <div class="card-xp-badge">+15 XP</div>
+        </div>
+      </div>
+      <h3 class="card-title">Artificial Intelligence</h3>
+      <p class="card-desc">How can machines learn to think? Discover the magic of AI! 🤖</p>
+      <div class="card-subtopics" id="subtopics-ai">
+        <div class="subtopic-item">🔮 Machine Learning — learning from data</div>
+        <div class="subtopic-item">🕸️ Neural Networks — brain-like thinking</div>
+        <div class="subtopic-item">🎮 Smart Games — AI-powered play</div>
+        <div class="subtopic-item">🗣️ Voice Assistants — Siri & Alexa magic</div>
+        <div class="subtopic-item">🚗 Self-Driving Cars — AI on wheels!</div>
+        <div class="subtopic-item">🔍 Pattern Detection — spotting shapes</div>
+        <div class="subtopic-item">🤖 Robots — AI in physical form</div>
+        <div class="subtopic-item">💡 Fun Fact: AI learns from mistakes!</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-expand" onclick="toggleCard('ai')">
+          <span class="expand-text">Explore</span>
+          <span class="expand-arrow">▼</span>
+        </button>
+        <button class="btn-howit" onclick="showHowItWorks('ai')">⚡ How It Works</button>
+      </div>
+      <div class="card-progress">
+        <div class="progress-track"><div class="progress-fill" id="prog-ai" style="width:0%"></div></div>
+        <span class="progress-label" id="prog-label-ai">Not started</span>
+      </div>
+    </div>
+
+    <!-- API Card -->
+    <div class="topic-card" id="card-api" data-topic="api" data-xp="15">
+      <div class="card-glow"></div>
+      <div class="card-header">
+        <div class="card-icon">🚪</div>
+        <div class="card-meta">
+          <div class="card-tag">Beginner</div>
+          <div class="card-xp-badge">+15 XP</div>
+        </div>
+      </div>
+      <h3 class="card-title">APIs</h3>
+      <p class="card-desc">How do apps talk to each other? APIs are the secret handshakes! 🤝</p>
+      <div class="card-subtopics" id="subtopics-api">
+        <div class="subtopic-item">📬 Requests — asking politely</div>
+        <div class="subtopic-item">📩 Responses — getting answers</div>
+        <div class="subtopic-item">🖥️ Servers — big helper computers</div>
+        <div class="subtopic-item">🔑 API Keys — secret passwords</div>
+        <div class="subtopic-item">🌐 REST APIs — the web's language</div>
+        <div class="subtopic-item">📱 App Communication — how apps chat</div>
+        <div class="subtopic-item">⚡ Real-time Data — live updates</div>
+        <div class="subtopic-item">💡 Fun Fact: APIs power your fave apps!</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-expand" onclick="toggleCard('api')">
+          <span class="expand-text">Explore</span>
+          <span class="expand-arrow">▼</span>
+        </button>
+        <button class="btn-howit" onclick="showHowItWorks('api')">⚡ How It Works</button>
+      </div>
+      <div class="card-progress">
+        <div class="progress-track"><div class="progress-fill" id="prog-api" style="width:0%"></div></div>
+        <span class="progress-label" id="prog-label-api">Not started</span>
+      </div>
+    </div>
+
+    <!-- ML Card -->
+    <div class="topic-card" id="card-ml" data-topic="ml" data-xp="20">
+      <div class="card-glow"></div>
+      <div class="card-header">
+        <div class="card-icon">🔬</div>
+        <div class="card-meta">
+          <div class="card-tag">Intermediate</div>
+          <div class="card-xp-badge">+20 XP</div>
+        </div>
+      </div>
+      <h3 class="card-title">Machine Learning</h3>
+      <p class="card-desc">Teach computers using data — like training a super-smart pet! 🐾</p>
+      <div class="card-subtopics" id="subtopics-ml">
+        <div class="subtopic-item">📊 Training Data — lessons for AI</div>
+        <div class="subtopic-item">🎯 Supervised Learning — guided lessons</div>
+        <div class="subtopic-item">🔮 Predictions — guessing the future</div>
+        <div class="subtopic-item">🌳 Decision Trees — if-this-then-that</div>
+        <div class="subtopic-item">📸 Image Recognition — seeing the world</div>
+        <div class="subtopic-item">🏆 Accuracy — how right the AI is</div>
+        <div class="subtopic-item">🔄 Iteration — learning by repeating</div>
+        <div class="subtopic-item">💡 Fun Fact: Netflix uses ML for suggestions!</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-expand" onclick="toggleCard('ml')">
+          <span class="expand-text">Explore</span>
+          <span class="expand-arrow">▼</span>
+        </button>
+        <button class="btn-howit" onclick="showHowItWorks('ml')">⚡ How It Works</button>
+      </div>
+      <div class="card-progress">
+        <div class="progress-track"><div class="progress-fill" id="prog-ml" style="width:0%"></div></div>
+        <span class="progress-label" id="prog-label-ml">Not started</span>
+      </div>
+    </div>
+
+    <!-- Coding Card -->
+    <div class="topic-card" id="card-code" data-topic="code" data-xp="20">
+      <div class="card-glow"></div>
+      <div class="card-header">
+        <div class="card-icon">💻</div>
+        <div class="card-meta">
+          <div class="card-tag">Intermediate</div>
+          <div class="card-xp-badge">+20 XP</div>
+        </div>
+      </div>
+      <h3 class="card-title">Coding</h3>
+      <p class="card-desc">Write instructions that bring computers to life! You = Wizard! 🧙‍♂️</p>
+      <div class="card-subtopics" id="subtopics-code">
+        <div class="subtopic-item">🐍 Python — the friendly language</div>
+        <div class="subtopic-item">🌐 JavaScript — makes websites move!</div>
+        <div class="subtopic-item">🏗️ Variables — holding info boxes</div>
+        <div class="subtopic-item">🔁 Loops — repeating like a DJ</div>
+        <div class="subtopic-item">❓ If Statements — computer decisions</div>
+        <div class="subtopic-item">📦 Functions — reusable magic spells</div>
+        <div class="subtopic-item">🐛 Debugging — finding the oops</div>
+        <div class="subtopic-item">💡 Fun Fact: Games are just code!</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-expand" onclick="toggleCard('code')">
+          <span class="expand-text">Explore</span>
+          <span class="expand-arrow">▼</span>
+        </button>
+        <button class="btn-howit" onclick="showHowItWorks('code')">⚡ How It Works</button>
+      </div>
+      <div class="card-progress">
+        <div class="progress-track"><div class="progress-fill" id="prog-code" style="width:0%"></div></div>
+        <span class="progress-label" id="prog-label-code">Not started</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+<section id="howItWorks" class="hiw-section">
+  <div class="section-header">
+    <div class="section-tag">BEHIND THE MAGIC</div>
+    <h2 class="section-title">See how AI thinks! 🤔</h2>
+    <p class="section-desc">Click "How It Works" on any card to see inside the AI brain</p>
+  </div>
+  <div class="brain-preview">
+    <div class="brain-node bn-input">📥 Your Question</div>
+    <div class="brain-arrow">→</div>
+    <div class="brain-node bn-process">🧠 AI Thinks</div>
+    <div class="brain-arrow">→</div>
+    <div class="brain-node bn-api">🌐 API Magic</div>
+    <div class="brain-arrow">→</div>
+    <div class="brain-node bn-output">💬 Answer!</div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="achievements-section">
+  <div class="section-header">
+    <div class="section-tag">YOUR BADGES</div>
+    <h2 class="section-title">Collect achievements! 🏆</h2>
+  </div>
+  <div class="badges-grid" id="badgesGrid">
+    <div class="badge-card locked" id="badge-firstLesson">
+      <div class="badge-icon">🌟</div>
+      <div class="badge-name">First Steps</div>
+      <div class="badge-desc">Explore your first topic</div>
+    </div>
+    <div class="badge-card locked" id="badge-curious">
+      <div class="badge-icon">🔍</div>
+      <div class="badge-name">Curious Mind</div>
+      <div class="badge-desc">Ask Big Bro 5 questions</div>
+    </div>
+    <div class="badge-card locked" id="badge-aiMaster">
+      <div class="badge-icon">🤖</div>
+      <div class="badge-name">AI Master</div>
+      <div class="badge-desc">Complete the AI topic</div>
+    </div>
+    <div class="badge-card locked" id="badge-apiWizard">
+      <div class="badge-icon">🧙‍♂️</div>
+      <div class="badge-name">API Wizard</div>
+      <div class="badge-desc">Complete the API topic</div>
+    </div>
+    <div class="badge-card locked" id="badge-levelUp">
+      <div class="badge-icon">⬆️</div>
+      <div class="badge-name">Level Up!</div>
+      <div class="badge-desc">Reach Level 2</div>
+    </div>
+    <div class="badge-card locked" id="badge-chatterbox">
+      <div class="badge-icon">💬</div>
+      <div class="badge-name">Chatterbox</div>
+      <div class="badge-desc">Send 10 chat messages</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING CHATBOT FAB -->
+<div class="chat-fab" id="chatFab" onclick="openChat()">
+  <div class="fab-avatar">🧠</div>
+  <div class="fab-pulse"></div>
+  <div class="fab-tooltip">Chat with Big Bro!</div>
+  <div class="fab-notification" id="fabNotif" style="display:none">1</div>
+</div>
+
+<!-- CHAT PANEL -->
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-avatar">
+      <span>🧠</span>
+      <div class="chat-status-dot"></div>
+    </div>
+    <div class="chat-info">
+      <div class="chat-name">Big Bro</div>
+      <div class="chat-subtitle" id="chatStatus">Online • Always here for you</div>
+    </div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-welcome">
+      <div class="welcome-emoji">👋</div>
+      <div class="welcome-text">Hey there, future tech genius! I'm <strong>Big Bro</strong>, your AI learning buddy. What do you want to explore today? 🚀</div>
+    </div>
+  </div>
+
+  <div class="chat-quick-actions" id="quickActions">
+    <button class="quick-btn" onclick="sendQuick('What is AI?')">🤖 What is AI?</button>
+    <button class="quick-btn" onclick="sendQuick('Explain APIs simply')">🚪 APIs?</button>
+    <button class="quick-btn" onclick="sendQuick('How does machine learning work?')">🔬 ML?</button>
+    <button class="quick-btn" onclick="sendQuick('Teach me coding basics')">💻 Coding?</button>
+  </div>
+
+  <div class="chat-input-area">
+    <input
+      type="text"
+      id="chatInput"
+      class="chat-input"
+      placeholder="Ask Big Bro anything... 💬"
+      onkeydown="handleChatKey(event)"
+      autocomplete="off"
+    />
+    <button class="chat-send" id="chatSend" onclick="sendMessage()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- HOW IT WORKS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT TOAST -->
+<div class="achievement-toast" id="achieveToast">
+  <div class="toast-icon" id="toastIcon">🏆</div>
+  <div class="toast-text">
+    <div class="toast-title" id="toastTitle">Achievement Unlocked!</div>
+    <div class="toast-desc" id="toastDesc">You earned a badge</div>
+  </div>
+</div>
+
+<!-- XP TOAST -->
+<div class="xp-toast" id="xpToast">
+  <span id="xpToastAmount">+15 XP</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
